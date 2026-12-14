@@ -1,0 +1,51 @@
+services:
+  shard1:
+    image: mysql:8.0
+    container_name: cattitude-shard1
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3307:3306"
+    volumes:
+      - shard1_data:/var/lib/mysql
+      - ./database/shard1.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/catalog.sql:/docker-entrypoint-initdb.d/02-catalog.sql
+      - ./database/seed-shard1.sql:/docker-entrypoint-initdb.d/03-seed.sql
+
+  shard2:
+    image: mysql:8.0
+    container_name: cattitude-shard2
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3308:3306"
+    volumes:
+      - shard2_data:/var/lib/mysql
+      - ./database/shard2.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/catalog.sql:/docker-entrypoint-initdb.d/02-catalog.sql
+      - ./database/seed-shard2.sql:/docker-entrypoint-initdb.d/03-seed.sql
+
+  shard3:
+    image: mysql:8.0
+    container_name: cattitude-shard3
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "3309:3306"
+    volumes:
+      - shard3_data:/var/lib/mysql
+      - ./database/shard3.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/catalog.sql:/docker-entrypoint-initdb.d/02-catalog.sql
+      - ./database/inventory.sql:/docker-entrypoint-initdb.d/03-inventory.sql
+      - ./database/seed-shard3.sql:/docker-entrypoint-initdb.d/04-seed.sql
+
+volumes:
+  shard1_data:
+  shard2_data:
+  shard3_data:
